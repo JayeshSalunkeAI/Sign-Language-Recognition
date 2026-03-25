@@ -1,0 +1,4 @@
+camera_index: 0
+window_size: 16
+model_path: artifacts/deep/deep_cnn_lstm_best.pt
+show_fps: true

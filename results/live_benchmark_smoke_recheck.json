@@ -1,0 +1,15 @@
+{
+  "checkpoint": "artifacts/deep_smoke/deep_cnn_lstm_best.pt",
+  "input_video": "Data/ISL_CSLRT_Corpus/Videos_Sentence_Level/let him take time/time (4).MP4",
+  "frames_processed": 60,
+  "warmup_frames": 20,
+  "predictions_emitted": 53,
+  "effective_fps": 3.3589810277912466,
+  "latency_ms": {
+    "count": 40,
+    "mean_ms": 302.92601864930475,
+    "p50_ms": 304.24312799732434,
+    "p95_ms": 330.6769375943986,
+    "p99_ms": 336.885703009757
+  }
+}

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Large datasets and archives
+data/
+Data/
+*.zip
+kcmpdxky7p-1/
+
+# Training artifacts
+artifacts/
+logs/
+
+# OS/editor
+.DS_Store
+.vscode/

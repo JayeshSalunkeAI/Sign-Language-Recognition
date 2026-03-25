@@ -1,0 +1,6 @@
+dataset_root: data/ISL_CSLRT_Corpus
+output: artifacts/sentence_model.joblib
+test_size: 0.2
+random_state: 42
+max_frames: 48
+frame_stride: 2

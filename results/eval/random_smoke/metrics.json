@@ -1,0 +1,85 @@
+{
+  "split_mode": "random",
+  "test_samples": 99,
+  "num_classes": 97,
+  "top1_accuracy": 0.010101010101010102,
+  "macro_f1": 0.00202020202020202,
+  "top3_accuracy": 0.04040404040404041,
+  "top_confusions": [
+    {
+      "true_label": "when will the train leave",
+      "pred_label": "why are you crying",
+      "count": 2
+    },
+    {
+      "true_label": "how are things",
+      "pred_label": "i am tired",
+      "count": 2
+    },
+    {
+      "true_label": "tell me truth",
+      "pred_label": "why are you crying",
+      "count": 2
+    },
+    {
+      "true_label": "my name is xxxxxxxx",
+      "pred_label": "comb your hair",
+      "count": 2
+    },
+    {
+      "true_label": "bring water for me",
+      "pred_label": "comb your hair",
+      "count": 2
+    },
+    {
+      "true_label": "had your food",
+      "pred_label": "why are you crying",
+      "count": 2
+    },
+    {
+      "true_label": "i am crying",
+      "pred_label": "i am tired",
+      "count": 2
+    },
+    {
+      "true_label": "how can i help you",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "do not make me angry",
+      "pred_label": "i am tired",
+      "count": 1
+    },
+    {
+      "true_label": "he she is my friend",
+      "pred_label": "comb your hair",
+      "count": 1
+    },
+    {
+      "true_label": "i am feeling cold",
+      "pred_label": "comb your hair",
+      "count": 1
+    },
+    {
+      "true_label": "thank you so much",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "it was nice chatting with you",
+      "pred_label": "comb your hair",
+      "count": 1
+    },
+    {
+      "true_label": "i like you i love you",
+      "pred_label": "comb your hair",
+      "count": 1
+    },
+    {
+      "true_label": "what are you doing",
+      "pred_label": "comb your hair",
+      "count": 1
+    }
+  ]
+}

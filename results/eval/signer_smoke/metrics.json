@@ -1,0 +1,85 @@
+{
+  "split_mode": "signer",
+  "test_samples": 96,
+  "num_classes": 97,
+  "top1_accuracy": 0.010416666666666666,
+  "macro_f1": 0.00022163120567375886,
+  "top3_accuracy": 0.041666666666666664,
+  "top_confusions": [
+    {
+      "true_label": "i am so sorry to hear that",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "can i help you",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "he is on the way",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "i am sitting in the class",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "i am really grateful",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "thank you so much",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "i am suffering from fever",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "wear the shirt",
+      "pred_label": "you are welcome",
+      "count": 1
+    },
+    {
+      "true_label": "which collegeschool are you from",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "pour some more water into the glass",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "i got hurt",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "how can i help you",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "you do anything, i do not care",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "could you please talk slower",
+      "pred_label": "why are you crying",
+      "count": 1
+    },
+    {
+      "true_label": "i am hungry",
+      "pred_label": "why are you crying",
+      "count": 1
+    }
+  ]
+}
