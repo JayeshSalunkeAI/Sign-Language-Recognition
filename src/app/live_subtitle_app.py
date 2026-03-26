@@ -1,8 +1,54 @@
+import threading
+import time
 from pathlib import Path
+from queue import Queue
 from typing import Optional
 
 import cv2
 import numpy as np
+
+class ThreadedCamera:
+    def __init__(self, source, max_queue_size=5):
+        self.cap = cv2.VideoCapture(source)
+        self.q = Queue(maxsize=max_queue_size)
+        self.stopped = False
+        self.t = threading.Thread(target=self._update, args=())
+        self.t.daemon = True
+
+    def start(self):
+        if not self.cap.isOpened():
+            return self
+        self.t.start()
+        return self
+
+    def _update(self):
+        while not self.stopped:
+            if not self.q.full():
+                ok, frame = self.cap.read()
+                if not ok:
+                    self.stop()
+                    return
+                self.q.put(frame)
+            else:
+                time.sleep(0.001)
+
+    def read(self):
+        if self.stopped and self.q.empty():
+            return False, None
+        frame = self.q.get()
+        return True, frame
+
+    def isOpened(self):
+        return self.cap.isOpened()
+
+    def release(self):
+        self.stop()
+        self.cap.release()
+
+    def stop(self):
+        self.stopped = True
+        if self.t.is_alive():
+            self.t.join(timeout=1.0)
 
 from src.inference.deep_sequence_predictor import DeepSequencePredictor
 from src.inference.features import TemporalFeatureBuffer, normalize_hand_landmarks
@@ -133,7 +179,7 @@ class LiveSubtitleApp:
         if self.input_video_path is not None:
             source = str(self.input_video_path)
 
-        cap = cv2.VideoCapture(source)
+        cap = ThreadedCamera(source).start()
         if not cap.isOpened():
             if self.input_video_path is not None:
                 raise RuntimeError(f"Could not open input video: {self.input_video_path}")
@@ -148,7 +194,7 @@ class LiveSubtitleApp:
 
         while True:
             ok, frame = cap.read()
-            if not ok:
+            if not ok or frame is None:
                 break
 
             frame = cv2.flip(frame, 1)

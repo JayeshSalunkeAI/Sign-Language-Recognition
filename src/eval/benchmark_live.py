@@ -67,15 +67,15 @@ def main() -> None:
         pred = predictor.push_and_predict(frame)
         dt_ms = (time.perf_counter() - t0) * 1000.0
 
-        if frames >= args.warmup_frames:
-            if warmup_done_wall is None:
-                warmup_done_wall = time.perf_counter()
+        frames += 1
+
+        if frames > args.warmup_frames:
             latencies_ms.append(dt_ms)
+        elif frames == args.warmup_frames:
+            warmup_done_wall = time.perf_counter()
 
         if pred is not None:
             predicted_count += 1
-
-        frames += 1
 
     end_wall = time.perf_counter()
     total_wall = end_wall - start_wall

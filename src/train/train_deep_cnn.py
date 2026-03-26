@@ -69,8 +69,9 @@ def seed_everything(seed: int) -> None:
 
 
 def compute_accuracy(logits: torch.Tensor, targets: torch.Tensor) -> float:
-    preds = torch.argmax(logits, dim=1)
-    correct = (preds == targets).sum().item()
+    with torch.no_grad():
+        preds = torch.argmax(logits, dim=1)
+        correct = (preds == targets).sum().item()
     return correct / max(1, targets.size(0))
 
 
@@ -80,6 +81,7 @@ def run_epoch(
     criterion: nn.Module,
     optimizer: torch.optim.Optimizer | None,
     device: torch.device,
+    scaler: torch.amp.GradScaler | None = None,
 ) -> Tuple[float, float]:
     is_train = optimizer is not None
     model.train(is_train)
@@ -90,17 +92,23 @@ def run_epoch(
 
     pbar = tqdm(loader, desc="train" if is_train else "eval", leave=False)
     for batch in pbar:
-        clips = batch["clip"].to(device)
-        targets = batch["target"].to(device)
+        clips = batch["clip"].to(device, non_blocking=True)
+        targets = batch["target"].to(device, non_blocking=True)
 
         if is_train:
             optimizer.zero_grad(set_to_none=True)
 
-        with torch.set_grad_enabled(is_train):
+        # Using torch.amp.autocast for mixed precision on GPU to save memory and improve full model training
+        with torch.set_grad_enabled(is_train), torch.amp.autocast(device_type=device.type, enabled=(device.type == "cuda")):
             logits = model(clips)
             loss = criterion(logits, targets)
 
-            if is_train:
+        if is_train:
+            if scaler is not None:
+                scaler.scale(loss).backward()
+                scaler.step(optimizer)
+                scaler.update()
+            else:
                 loss.backward()
                 optimizer.step()
 
@@ -164,6 +172,8 @@ def main() -> None:
         shuffle=True,
         num_workers=args.num_workers,
         pin_memory=torch.cuda.is_available(),
+        persistent_workers=(args.num_workers > 0),
+        prefetch_factor=2 if args.num_workers > 0 else None,
     )
     val_loader = DataLoader(
         val_ds,
@@ -171,6 +181,8 @@ def main() -> None:
         shuffle=False,
         num_workers=args.num_workers,
         pin_memory=torch.cuda.is_available(),
+        persistent_workers=(args.num_workers > 0),
+        prefetch_factor=2 if args.num_workers > 0 else None,
     )
     test_loader = DataLoader(
         test_ds,
@@ -178,6 +190,8 @@ def main() -> None:
         shuffle=False,
         num_workers=args.num_workers,
         pin_memory=torch.cuda.is_available(),
+        persistent_workers=(args.num_workers > 0),
+        prefetch_factor=2 if args.num_workers > 0 else None,
     )
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -209,6 +223,8 @@ def main() -> None:
         patience=2,
     )
 
+    scaler = torch.amp.GradScaler(device.type) if device.type == "cuda" else None
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
     best_path = args.output_dir / "deep_cnn_lstm_best.pt"
     history_path = args.output_dir / "train_history.json"
@@ -223,8 +239,8 @@ def main() -> None:
     print(f"Device: {device}")
 
     for epoch in range(1, args.epochs + 1):
-        train_loss, train_acc = run_epoch(model, train_loader, criterion, optimizer, device)
-        val_loss, val_acc = run_epoch(model, val_loader, criterion, None, device)
+        train_loss, train_acc = run_epoch(model, train_loader, criterion, optimizer, device, scaler=scaler)
+        val_loss, val_acc = run_epoch(model, val_loader, criterion, None, device, scaler=None)
         scheduler.step(val_acc)
 
         row = {

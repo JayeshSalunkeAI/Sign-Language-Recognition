@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image
 import torch
 from torch.utils.data import Dataset
+import torchvision.transforms.functional as TF
 
 VALID_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp"}
 
@@ -166,17 +167,13 @@ class SequenceFramesDataset(Dataset):
         return np.clip(np.round(base).astype(np.int32), 0, n_frames - 1)
 
     def _preprocess(self, image: Image.Image) -> torch.Tensor:
-        image = image.convert("RGB").resize((self.image_size, self.image_size), Image.BILINEAR)
-        arr = np.asarray(image, dtype=np.float32) / 255.0
-
-        if self.is_train and np.random.rand() < 0.5:
-            arr = arr[:, ::-1, :]
-
-        mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
-        std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
-        arr = (arr - mean) / std
-        arr = np.transpose(arr, (2, 0, 1))
-        return torch.from_numpy(arr)
+        image = image.convert("RGB").resize((self.image_size, self.image_size), Image.Resampling.BILINEAR)
+        
+        if self.is_train and torch.rand(1).item() < 0.5:
+            image = TF.hflip(image)
+            
+        tensor = TF.to_tensor(image) # already normalizes to [0,1] and [C,H,W]
+        return TF.normalize(tensor, mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
 
     def __getitem__(self, index: int):
         sample = self.samples[index]
