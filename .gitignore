@@ -9,7 +9,9 @@ Data/
 kcmpdxky7p-1/
 
 # Training artifacts
-artifacts/
+artifacts/*
+!artifacts/releases/
+!artifacts/releases/**
 logs/
 
 # OS/editor

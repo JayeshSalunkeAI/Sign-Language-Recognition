@@ -1,0 +1,5 @@
+# Git LFS tracking for final release artifacts
+# Keep these files small in count: only final model files per release.
+artifacts/**/*.pt filter=lfs diff=lfs merge=lfs -text
+artifacts/**/*.ts filter=lfs diff=lfs merge=lfs -text
+artifacts/**/*.meta.json filter=lfs diff=lfs merge=lfs -text

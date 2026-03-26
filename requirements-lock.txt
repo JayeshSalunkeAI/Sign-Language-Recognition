@@ -1,0 +1,10 @@
+opencv-python==4.13.0.92
+mediapipe==0.10.33
+numpy==2.4.3
+scikit-learn==1.8.0
+joblib==1.5.3
+PyYAML==6.0.3
+torch==2.11.0
+torchvision==0.26.0
+Pillow==12.1.1
+tqdm==4.67.3

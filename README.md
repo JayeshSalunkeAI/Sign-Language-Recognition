@@ -4,6 +4,28 @@ This project is a final-year ready system for live sign language sentence recogn
 
 It runs locally, reads webcam feed, draws hand bounding boxes for explainability, and displays sentence subtitles in real time.
 
+## Shipping-Ready Workflow (GitHub-Only Transfer)
+
+This repository is now structured for three-machine collaboration:
+
+1. High-end PC: training and final artifact generation.
+2. Office low-end PC: quick verification and report checks.
+3. Personal Windows laptop: final live showcase.
+
+Use these step-by-step guides:
+
+- `docs/01_setup_all_machines.md`
+- `docs/02_train_on_high_end_pc.md`
+- `docs/03_publish_release_and_transfer.md`
+- `docs/04_run_showcase_on_windows_laptop.md`
+- `docs/05_troubleshooting.md`
+
+Key transfer policy:
+
+- Code and configs use normal git.
+- Final model artifacts are tracked with Git LFS under `artifacts/releases/`.
+- Full dataset is shared as GitHub Release assets (split archives + checksums), not committed to git history.
+
 ## Implemented System
 
 1. Deep training pipeline on ISL-CSLTR sentence-level frame sequences.
@@ -47,10 +69,38 @@ Example path:
 
 ## Setup
 
+Use Python 3.11.x for reliable MediaPipe behavior. A recommended version is stored in `.python-version`.
+
+Install Git LFS once:
+
+```bash
+git lfs install
+```
+
+Create environment and install dependencies:
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+pip install -r requirements-lock.txt
+```
+
+Fallback if a pinned wheel is unavailable on your platform:
+
+```bash
 pip install -r requirements.txt
+```
+
+Pull LFS-tracked final artifacts:
+
+```bash
+git lfs pull
+```
+
+Run setup validation:
+
+```bash
+python scripts/release_preflight.py --profile showcase
 ```
 
 ## Quick Dataset Inspection

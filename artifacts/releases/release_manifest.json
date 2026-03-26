@@ -1,0 +1,10 @@
+{
+  "release_tag": "v1.0.0-final",
+  "model_files": [
+    "deep_cnn_lstm_best_v1.0.0.pt",
+    "deep_cnn_lstm_best_v1.0.0_fp16.ts"
+  ],
+  "metrics_file": "results/eval/signer_final/metrics.json",
+  "benchmark_file": "results/live_benchmark_final.json",
+  "notes": "Update this file before tagging a final release."
+}
